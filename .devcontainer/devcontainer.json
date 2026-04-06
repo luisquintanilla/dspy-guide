@@ -1,0 +1,14 @@
+{
+    "name": "DSPy Guide",
+    "image": "mcr.microsoft.com/devcontainers/python:3.12",
+    "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh && . $HOME/.local/bin/env && uv sync",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "charliermarsh.ruff"
+            ]
+        }
+    }
+}

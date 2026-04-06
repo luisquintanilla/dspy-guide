@@ -1,0 +1,5 @@
+# This file is a convenience fallback for pip users.
+# The source of truth for dependencies is pyproject.toml.
+# Prefer: uv sync
+dspy>=2.6
+azure-identity>=1.17

@@ -1,0 +1,20 @@
+[project]
+name = "dspy-guide"
+version = "0.1.0"
+description = "A practical, progressive guide to DSPy — programming, not prompting, language models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "dspy>=2.6",
+]
+
+[project.optional-dependencies]
+azure = [
+    "azure-identity>=1.17",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
