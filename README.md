@@ -98,7 +98,6 @@ dspy-guide/
 ├── README.md                              ← You are here
 ├── pyproject.toml                         ← Project metadata & dependencies (source of truth)
 ├── requirements.txt                       ← Convenience fallback for pip users
-├── uv.lock                               ← Locked dependency versions
 ├── .devcontainer/                         ← Codespaces support
 │
 ├── docs/                                  ← LEARNING track (concepts + reference)
@@ -112,42 +111,49 @@ dspy-guide/
 │   ├── 07-retrieval-and-tools.md          RAG patterns, tool integration, ReAct
 │   ├── 08-data-and-examples.md            dspy.Example, datasets, train/dev splits
 │   ├── 09-evaluation.md                   Writing metrics, dspy.Evaluate, interpreting results
-│   ├── 10-optimization.md                 BootstrapFewShot, MIPRO, the compile mental model
+│   ├── 10-optimization.md                 BootstrapFewShot, MIPROv2, the compile mental model
 │   ├── 11-saving-loading.md               Serialization, program state, deployment
-│   ├── 12-assertions-constraints.md       dspy.Assert, dspy.Suggest, output validation
-│   └── 13-advanced-patterns.md            Caching, async, streaming, multi-model, best practices
+│   ├── 12-assertions-constraints.md       BestOfN, Refine, output validation patterns
+│   └── 13-advanced-patterns.md            Caching, streaming, inspect history, multi-model
 │
 ├── cookbook/                               ← DOING track (copy-paste-ready .py files)
 │   ├── README.md                          Cookbook index
+│   │   # LM Configuration
 │   ├── configure-github-models.py         Configure GitHub Models (free, default)
 │   ├── configure-azure-openai.py          Configure Azure OpenAI with managed identity
 │   ├── configure-local-ollama.py          Configure local Ollama models
 │   ├── call-lm-directly.py               Call the LM without modules
+│   │   # Signatures
 │   ├── signature-inline.py                Inline string signatures
 │   ├── signature-class-based.py           Class-based signatures with fields
 │   ├── signature-typed-fields.py          Signatures with Literal, list, dict types
 │   ├── signature-field-descriptions.py    InputField/OutputField with desc=
+│   │   # Core Modules
 │   ├── predict-basic.py                   Basic Predict usage
 │   ├── chain-of-thought.py               ChainOfThought module
 │   ├── program-of-thought.py             ProgramOfThought module
 │   ├── react-agent.py                     ReAct module with tools
+│   │   # Structured Output
 │   ├── output-literal-enum.py             Literal type outputs (classification)
 │   ├── output-list.py                     List outputs
 │   ├── output-pydantic.py                 Pydantic model outputs
 │   ├── output-nested-structures.py        Complex nested structured output
+│   │   # Composition
 │   ├── module-composition.py              Composing multiple modules
 │   ├── multi-stage-pipeline.py            Multi-step pipelines
 │   ├── module-with-loop.py                Modules with iteration
+│   │   # Data & Evaluation
 │   ├── example-objects.py                 Creating dspy.Example objects
-│   ├── load-dataset.py                    Loading and splitting datasets
 │   ├── write-metric.py                    Writing metric functions
 │   ├── evaluate-program.py                Running dspy.Evaluate
+│   │   # Optimization
 │   ├── optimize-bootstrap-fewshot.py      BootstrapFewShot optimizer
 │   ├── optimize-random-search.py          BootstrapFewShotWithRandomSearch
 │   ├── optimize-mipro.py                  MIPROv2 optimizer
 │   ├── save-load-program.py               Save and load optimized programs
-│   ├── assertions.py                      dspy.Assert and dspy.Suggest
-│   ├── caching.py                         Request caching patterns
+│   │   # Validation & Advanced
+│   ├── output-validation.py               BestOfN, Refine, manual validation
+│   ├── caching.py                         LM call caching patterns
 │   ├── streaming.py                       Streaming output
 │   └── inspect-history.py                 Inspecting LM call history
 │
@@ -157,11 +163,11 @@ dspy-guide/
     ├── 03-qa-with-reasoning.py            Q&A with ChainOfThought
     ├── 04-entity-extraction.py            Structured extraction from text
     ├── 05-simple-rag.py                   Basic RAG: retrieve + generate
-    ├── 06-optimized-classifier.py         Classification + optimization
+    ├── 06-optimized-classifier.py         Full optimization workflow end-to-end
     ├── 07-multi-hop-qa.py                 Multi-hop reasoning pipeline
     ├── 08-agent-with-tools.py             ReAct agent with custom tools
     ├── OptimizedRAGPipeline/              ← CAPSTONE: Full optimized RAG system
-    └── TweetGenerator/                    ← CAPSTONE: Content generation with assertions
+    └── TweetGenerator/                    ← CAPSTONE: Content generation with quality constraints
 ```
 
 ## Cross-reference: DSPy ↔ raw Python + OpenAI SDK
@@ -180,7 +186,7 @@ dspy-guide/
 | **Optimize prompts** | Trial and error, manually tweak wording | `optimizer.compile(program, trainset=data)` |
 | **Few-shot examples** | Hand-pick examples, paste into prompt, hope they help | Automatic via optimizers |
 | **Save & redeploy** | Copy prompt strings to config files | `program.save("path")` / `program.load("path")` |
-| **Validate outputs** | Write if/else checks, retry on failure | `dspy.Assert(condition, message)` |
+| **Validate outputs** | Write if/else checks, retry on failure | `dspy.BestOfN` / `dspy.Refine` |
 
 ## Packages
 

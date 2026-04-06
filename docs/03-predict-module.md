@@ -142,7 +142,7 @@ print(f"Recommend: {result.would_recommend}")
 - Add chain-of-thought reasoning (use `dspy.ChainOfThought` for that)
 - Use tools or external APIs (use `dspy.ReAct` for that)
 - Generate and execute code (use `dspy.ProgramOfThought` for that)
-- Retry on failure or validate outputs (use `dspy.Assert` for that)
+- Retry on failure or validate outputs (use `dspy.BestOfN` / `dspy.Refine` for that)
 
 Think of `Predict` as the atom — the smallest useful unit. Other modules build on it by adding strategies around the core LM call.
 

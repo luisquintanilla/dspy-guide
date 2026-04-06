@@ -66,6 +66,7 @@ class MyModule(dspy.Module):
 ## A complete example: TopicQuestionGenerator
 
 ```python
+import os
 import dspy
 
 class TopicQuestionGenerator(dspy.Module):

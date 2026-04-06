@@ -22,6 +22,7 @@ Both are **enabled by default**. When you call an LM with the same inputs, DSPy 
 ### Controlling caching
 
 ```python
+import os
 import dspy
 
 # Disable cache for a specific LM
