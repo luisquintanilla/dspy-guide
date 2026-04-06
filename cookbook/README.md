@@ -22,3 +22,29 @@ All recipes expect a `GITHUB_TOKEN` environment variable (for GitHub Models). Se
 | [configure-azure-openai.py](configure-azure-openai.py) | Configure Azure OpenAI with managed identity | [01-language-models](../docs/01-language-models.md) |
 | [configure-local-ollama.py](configure-local-ollama.py) | Configure local Ollama models | [01-language-models](../docs/01-language-models.md) |
 | [call-lm-directly.py](call-lm-directly.py) | Call the LM without modules | [01-language-models](../docs/01-language-models.md) |
+
+### Signatures
+
+| Recipe | Description | Related doc |
+|--------|-------------|-------------|
+| [signature-inline.py](signature-inline.py) | Inline string signatures | [02-signatures](../docs/02-signatures.md) |
+| [signature-class-based.py](signature-class-based.py) | Class-based signatures with fields | [02-signatures](../docs/02-signatures.md) |
+| [signature-typed-fields.py](signature-typed-fields.py) | Signatures with Literal, list, dict types | [04-typed-outputs](../docs/04-typed-outputs.md) |
+| [signature-field-descriptions.py](signature-field-descriptions.py) | InputField/OutputField with desc= | [02-signatures](../docs/02-signatures.md) |
+
+### Core Modules
+
+| Recipe | Description | Related doc |
+|--------|-------------|-------------|
+| [predict-basic.py](predict-basic.py) | Basic Predict usage | [03-predict-module](../docs/03-predict-module.md) |
+| [chain-of-thought.py](chain-of-thought.py) | ChainOfThought module | [05-reasoning-strategies](../docs/05-reasoning-strategies.md) |
+| [program-of-thought.py](program-of-thought.py) | ProgramOfThought module | [05-reasoning-strategies](../docs/05-reasoning-strategies.md) |
+
+### Structured Output
+
+| Recipe | Description | Related doc |
+|--------|-------------|-------------|
+| [output-literal-enum.py](output-literal-enum.py) | Literal type outputs (classification) | [04-typed-outputs](../docs/04-typed-outputs.md) |
+| [output-list.py](output-list.py) | List outputs | [04-typed-outputs](../docs/04-typed-outputs.md) |
+| [output-pydantic.py](output-pydantic.py) | Pydantic model outputs | [04-typed-outputs](../docs/04-typed-outputs.md) |
+| [output-nested-structures.py](output-nested-structures.py) | Complex nested structured output | [04-typed-outputs](../docs/04-typed-outputs.md) |
