@@ -74,3 +74,12 @@ All recipes expect a `GITHUB_TOKEN` environment variable (for GitHub Models). Se
 | [optimize-random-search.py](optimize-random-search.py) | BootstrapFewShotWithRandomSearch | [10-optimization](../docs/10-optimization.md) |
 | [optimize-mipro.py](optimize-mipro.py) | MIPROv2 optimizer | [10-optimization](../docs/10-optimization.md) |
 | [save-load-program.py](save-load-program.py) | Save and load optimized programs | [10-optimization](../docs/10-optimization.md) |
+
+### Validation & Advanced
+
+| Recipe | Description | Related doc |
+|--------|-------------|-------------|
+| [output-validation.py](output-validation.py) | BestOfN, Refine, manual validation | [12-assertions-constraints](../docs/12-assertions-constraints.md) |
+| [caching.py](caching.py) | LM call caching patterns | [13-advanced-patterns](../docs/13-advanced-patterns.md) |
+| [streaming.py](streaming.py) | Streaming LM output | [13-advanced-patterns](../docs/13-advanced-patterns.md) |
+| [inspect-history.py](inspect-history.py) | Inspecting LM call history | [13-advanced-patterns](../docs/13-advanced-patterns.md) |
