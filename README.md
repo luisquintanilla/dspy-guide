@@ -16,6 +16,8 @@ uv run python examples/01-hello-dspy.py
 
 ```bash
 uv sync
+winget install DenoLand.Deno   # Windows (for ProgramOfThought)
+# or: curl -fsSL https://deno.land/install.sh | sh   # macOS/Linux
 uv run python examples/01-hello-dspy.py
 ```
 
@@ -23,12 +25,15 @@ uv run python examples/01-hello-dspy.py
 
 ```bash
 pip install -r requirements.txt
+winget install DenoLand.Deno   # Windows (for ProgramOfThought)
+# or: curl -fsSL https://deno.land/install.sh | sh   # macOS/Linux
 python examples/01-hello-dspy.py
 ```
 
 ## Prerequisites
 
 - [Python 3.10+](https://python.org) (or let [uv](https://docs.astral.sh/uv/getting-started/installation/) manage it for you)
+- [Deno](https://deno.land) — required by `dspy.ProgramOfThought` for code execution (`winget install DenoLand.Deno` on Windows, `curl -fsSL https://deno.land/install.sh | sh` on macOS/Linux)
 - A [GitHub account](https://github.com) (for free access to GitHub Models)
 - A `GITHUB_TOKEN` with model access ([get one here](https://github.com/settings/tokens))
 
