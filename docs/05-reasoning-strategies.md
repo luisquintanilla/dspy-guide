@@ -119,6 +119,8 @@ print(f"Answer: ${result.answer}")
 
 `dspy.ProgramOfThought` takes a different approach: instead of reasoning in natural language, it asks the LM to **write and execute code** to solve the problem.
 
+> **Requirement:** ProgramOfThought requires [Deno](https://deno.land) to be installed for code execution. Install with `winget install DenoLand.Deno` (Windows) or `curl -fsSL https://deno.land/install.sh | sh` (macOS/Linux).
+
 ```python
 import dspy
 

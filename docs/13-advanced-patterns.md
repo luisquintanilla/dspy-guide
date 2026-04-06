@@ -140,30 +140,37 @@ For interactive applications, you can stream the LM's output token by token inst
 ```python
 import asyncio
 import dspy
+from dspy.streaming import StreamListener, StreamResponse
 
 dspy.configure(lm=dspy.LM("openai/gpt-4o-mini",
                            api_base="https://models.github.ai/inference/v1",
-                           api_key=os.environ["GITHUB_TOKEN"]))
+                           api_key=os.environ["GITHUB_TOKEN"],
+                           cache=False))  # Cached results skip streaming
 
-# Wrap any module with streamify
+# Wrap any module with streamify, specifying which field to stream
 program = dspy.Predict("question -> answer")
-stream_program = dspy.streamify(program)
+stream_program = dspy.streamify(
+    program,
+    stream_listeners=[StreamListener(signature_field_name="answer")],
+)
 
 async def main():
     output = stream_program(question="Explain quantum computing in simple terms.")
     async for chunk in output:
-        if isinstance(chunk, dspy.Prediction):
+        if isinstance(chunk, StreamResponse):
+            print(chunk.chunk, end="", flush=True)
+        elif isinstance(chunk, dspy.Prediction):
             print(f"\n\nFinal answer: {chunk.answer}")
-        else:
-            print(chunk, end="", flush=True)
 
 asyncio.run(main())
 ```
 
+> **Note:** When a cached result is found, streaming skips individual tokens and yields only the final `Prediction`. Disable caching with `cache=False` on the LM if you always want to see streaming.
+
 ### Stream specific fields
 
 ```python
-from dspy.streaming import StreamListener
+from dspy.streaming import StreamListener, StreamResponse
 
 # Only stream the "answer" field (not reasoning)
 program = dspy.ChainOfThought("question -> answer")

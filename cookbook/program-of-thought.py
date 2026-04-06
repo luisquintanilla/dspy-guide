@@ -4,6 +4,10 @@ ProgramOfThought module.
 Makes the LM write and execute code to solve the problem,
 rather than reasoning in natural language.
 
+Requires: Deno runtime (https://deno.land) for code execution.
+    Install: winget install DenoLand.Deno   (Windows)
+             curl -fsSL https://deno.land/install.sh | sh   (macOS/Linux)
+
 Setup:
     export GITHUB_TOKEN="your-token-here"
     uv run python cookbook/program-of-thought.py
