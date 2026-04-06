@@ -57,3 +57,20 @@ All recipes expect a `GITHUB_TOKEN` environment variable (for GitHub Models). Se
 | [multi-stage-pipeline.py](multi-stage-pipeline.py) | Multi-step pipelines | [06-custom-modules](../docs/06-custom-modules.md) |
 | [module-with-loop.py](module-with-loop.py) | Modules with iteration | [06-custom-modules](../docs/06-custom-modules.md) |
 | [react-agent.py](react-agent.py) | ReAct module with tools | [07-retrieval-and-tools](../docs/07-retrieval-and-tools.md) |
+
+### Data & Evaluation
+
+| Recipe | Description | Related doc |
+|--------|-------------|-------------|
+| [example-objects.py](example-objects.py) | Creating dspy.Example objects | [08-data-and-examples](../docs/08-data-and-examples.md) |
+| [write-metric.py](write-metric.py) | Writing metric functions | [09-evaluation](../docs/09-evaluation.md) |
+| [evaluate-program.py](evaluate-program.py) | Running dspy.Evaluate | [09-evaluation](../docs/09-evaluation.md) |
+
+### Optimization
+
+| Recipe | Description | Related doc |
+|--------|-------------|-------------|
+| [optimize-bootstrap-fewshot.py](optimize-bootstrap-fewshot.py) | BootstrapFewShot optimizer | [10-optimization](../docs/10-optimization.md) |
+| [optimize-random-search.py](optimize-random-search.py) | BootstrapFewShotWithRandomSearch | [10-optimization](../docs/10-optimization.md) |
+| [optimize-mipro.py](optimize-mipro.py) | MIPROv2 optimizer | [10-optimization](../docs/10-optimization.md) |
+| [save-load-program.py](save-load-program.py) | Save and load optimized programs | [10-optimization](../docs/10-optimization.md) |
