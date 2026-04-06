@@ -48,3 +48,12 @@ All recipes expect a `GITHUB_TOKEN` environment variable (for GitHub Models). Se
 | [output-list.py](output-list.py) | List outputs | [04-typed-outputs](../docs/04-typed-outputs.md) |
 | [output-pydantic.py](output-pydantic.py) | Pydantic model outputs | [04-typed-outputs](../docs/04-typed-outputs.md) |
 | [output-nested-structures.py](output-nested-structures.py) | Complex nested structured output | [04-typed-outputs](../docs/04-typed-outputs.md) |
+
+### Composition
+
+| Recipe | Description | Related doc |
+|--------|-------------|-------------|
+| [module-composition.py](module-composition.py) | Composing multiple modules | [06-custom-modules](../docs/06-custom-modules.md) |
+| [multi-stage-pipeline.py](multi-stage-pipeline.py) | Multi-step pipelines | [06-custom-modules](../docs/06-custom-modules.md) |
+| [module-with-loop.py](module-with-loop.py) | Modules with iteration | [06-custom-modules](../docs/06-custom-modules.md) |
+| [react-agent.py](react-agent.py) | ReAct module with tools | [07-retrieval-and-tools](../docs/07-retrieval-and-tools.md) |
