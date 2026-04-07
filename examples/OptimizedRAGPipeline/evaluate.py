@@ -43,7 +43,7 @@ baseline = RAGPipeline(k=5)
 evaluator = dspy.Evaluate(
     devset=devset,
     metric=combined_metric,
-    num_threads=2,
+    num_threads=1,
     display_progress=True,
 )
 baseline_result = evaluator(baseline)

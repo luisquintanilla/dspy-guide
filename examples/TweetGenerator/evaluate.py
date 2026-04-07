@@ -46,7 +46,7 @@ def evaluate_pipeline(name, generator):
     evaluator = dspy.Evaluate(
         devset=devset,
         metric=combined_quality,
-        num_threads=2,
+        num_threads=1,
         display_progress=True,
     )
     result = evaluator(generator)
