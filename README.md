@@ -202,4 +202,4 @@ dspy-guide/
 
 ## License
 
-This guide is provided as-is for educational purposes. [DSPy](https://github.com/stanfordnlp/dspy) is developed by Stanford NLP and is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE). [DSPy](https://github.com/stanfordnlp/dspy) is developed by Stanford NLP and is also licensed under the MIT License.
